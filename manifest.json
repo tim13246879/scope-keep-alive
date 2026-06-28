@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Unofficial SCOPE Keep Alive",
+  "version": "1.1.0",
+  "description": "Unofficial helper that keeps an open SCOPE session alive and handles session warnings.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://scope.sciencecoop.ubc.ca/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://scope.sciencecoop.ubc.ca/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
